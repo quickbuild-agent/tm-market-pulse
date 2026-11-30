@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.cache/
+.npm/
+*.log
+.env
+.env.*

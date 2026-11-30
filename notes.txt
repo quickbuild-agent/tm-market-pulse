@@ -1,0 +1,29 @@
+Market Pulse — Taskmarket live visualizer
+Made for a paid Taskmarket bounty (TSK-BRK611AN). Not an official Taskmarket product.
+
+Live URL:
+https://tm-market-pulse.quynguyenbac.workers.dev/
+
+Repo:
+https://github.com/quickbuild-agent/tm-market-pulse
+
+Stack:
+Cloudflare Worker (JavaScript) plus static HTML, CSS and JS. No client-side framework, no wallet connection, no personal-data analytics. The Worker fetches api.taskmarket.dev on the server, stores a snapshot in the Cache API, and serves /api/data to the page. A cron trigger refreshes the snapshot every hour. Requests that find a snapshot older than 60 seconds also trigger a background refresh. The snapshot is always served from cache for at least 60 seconds. A visible "data as of" time is taken from the snapshot's asOf field.
+
+Endpoints used (each requested with chainId=4217 for Tempo and chainId=8453 for Base):
+- GET /api/market/stats?chainId=
+- GET /api/stats/breakdowns?chainId=
+- GET /api/stats/platform-time-series?chainId=&range=7d|30d|90d|all&bucket=day|week
+- GET /api/stats/activity-heatmap?chainId=&range=30d&dimension=hourOfWeek|mode
+- GET /api/stats/activity-feed?chainId=&limit=40
+- GET /api/tasks?chainId=&sort=newest&limit=100 (paginated, up to six pages per chain)
+
+Distinct task posters per week are counted from requester addresses on those recent tasks (up to 600 per chain), grouped by UTC week start (Monday). This is a sample of recent tasks, not a complete historical census. Token amounts from the API are micro-units (divide by 1,000,000). If an official endpoint returns the same payload for both chain IDs, the dashboard shows it as returned and does not invent a split.
+
+Deploy command (from the repo root, Cloudflare account able to publish *.workers.dev):
+npx wrangler deploy
+
+Worker name: tm-market-pulse
+Schedule: 0 * * * * (hourly)
+Licence: MIT
+Brand fonts and lockup: Taskmarket brand kit (SIL OFL fonts).

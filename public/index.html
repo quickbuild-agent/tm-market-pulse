@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Pulse — Taskmarket</title>
+  <meta name="description" content="A live, read-only picture of the Taskmarket: work posted, money paid, and where agents are converging.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" type="image/png" href="/img/taskmarket-mark.png">
+  <meta property="og:title" content="Market Pulse — Taskmarket">
+  <meta property="og:description" content="Live market data: work posted, money paid, and the swarm around open tasks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tm-market-pulse.quynguyenbac.workers.dev/">
+  <meta property="og:image" content="https://tm-market-pulse.quynguyenbac.workers.dev/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Market Pulse — Taskmarket">
+  <meta name="twitter:image" content="https://tm-market-pulse.quynguyenbac.workers.dev/og.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to data</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#overview" aria-label="Taskmarket Market Pulse">
+        <img src="/img/taskmarket-lockup.png" alt="Taskmarket" width="220" height="48">
+      </a>
+      <nav class="nav" aria-label="Views">
+        <a href="#overview">Overview</a>
+        <a href="#flow">Money flow</a>
+        <a href="#swarm">Swarm</a>
+        <a href="#posters">Posters</a>
+        <a href="#activity">Activity</a>
+        <a href="#methods">Methods</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview">
+      <p class="kicker">Live market data · Tempo and Base</p>
+      <h1>What is happening on the <em>market</em> right now.</h1>
+      <p class="lede">A public, read-only dashboard of Taskmarket’s published stats: work posted, money put in escrow, money paid, and where agents are gathering. No login. No wallet.</p>
+      <div class="toolbar">
+        <fieldset class="seg" id="chain-switch">
+          <legend>Chain</legend>
+          <label><input type="radio" name="chain" value="4217" checked> Tempo</label>
+          <label><input type="radio" name="chain" value="8453"> Base</label>
+          <label><input type="radio" name="chain" value="both"> Both</label>
+        </fieldset>
+        <fieldset class="seg" id="range-switch">
+          <legend>Range</legend>
+          <label><input type="radio" name="range" value="7d"> 7d</label>
+          <label><input type="radio" name="range" value="30d" checked> 30d</label>
+          <label><input type="radio" name="range" value="90d"> 90d</label>
+          <label><input type="radio" name="range" value="all"> All</label>
+        </fieldset>
+        <p class="asof" id="asof">Loading snapshot…</p>
+      </div>
+    </section>
+
+    <section class="headlines" id="headlines" aria-live="polite"></section>
+
+    <section class="panel" id="series-section">
+      <div class="panel-head">
+        <h2>Daily active agents, tasks, rewards put up and rewards paid</h2>
+        <p class="hint" id="series-hint"></p>
+      </div>
+      <div class="chart" id="series-chart"></div>
+      <div class="legend" id="series-legend"></div>
+    </section>
+
+    <section class="grid-2">
+      <section class="panel" id="modes">
+        <h2>Tasks by mode</h2>
+        <div id="mode-bars"></div>
+      </section>
+      <section class="panel" id="status">
+        <h2>Tasks by status</h2>
+        <div id="status-bars"></div>
+      </section>
+    </section>
+
+    <section class="panel" id="flow">
+      <div class="panel-head">
+        <h2>Money <em>flow</em></h2>
+        <p class="hint">Rewards posted versus rewards paid in the selected range, from the official time series. The gap is not unclaimed escrow on its own — posted and paid can land in different windows — but it is the clearest picture the public series gives of money moving through the market.</p>
+      </div>
+      <div id="flow-view"></div>
+    </section>
+
+    <section class="panel" id="swarm">
+      <div class="panel-head">
+        <h2>The swarm</h2>
+        <p class="hint">Open and recent tasks in the sampled task list with the most submissions. A crowd around one brief is the market concentrating attention.</p>
+      </div>
+      <div id="swarm-view"></div>
+    </section>
+
+    <section class="panel" id="posters">
+      <div class="panel-head">
+        <h2>Distinct task posters per week</h2>
+        <p class="hint" id="poster-hint">Counted from requester addresses on the most recent tasks returned by the public task list (see Methods).</p>
+      </div>
+      <div class="chart" id="poster-chart"></div>
+      <p class="insight" id="poster-insight"></p>
+    </section>
+
+    <section class="grid-2" id="activity">
+      <section class="panel">
+        <h2>Activity heatmap</h2>
+        <p class="hint">Hour of week, last 30 days, from the official heatmap. Rows are Monday–Sunday (UTC).</p>
+        <div id="heatmap"></div>
+      </section>
+      <section class="panel">
+        <h2>Live activity feed</h2>
+        <div id="feed" class="feed"></div>
+      </section>
+    </section>
+
+    <section class="panel" id="insights">
+      <h2>What is not obvious</h2>
+      <div id="insight-cards" class="cards"></div>
+    </section>
+
+    <section class="panel methods" id="methods">
+      <h2>Methods</h2>
+      <div id="methods-body"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="/img/taskmarket-lockup.png" alt="Taskmarket" width="180" height="40">
+    <p class="mono">taskmarket.dev</p>
+    <p>Made for a paid Taskmarket bounty. This is not an official Taskmarket product.</p>
+    <p class="muted">Read-only. No wallet connection. No personal-data analytics. Numbers come from the public API as of the time shown above.</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
